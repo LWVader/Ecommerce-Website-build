@@ -1,0 +1,112 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(2deg,rgba(237, 7, 107, 1) 0%, rgba(9, 116, 237, 1) 100%);
+    color: #000000;
+    margin: 0;
+    padding: 0;
+}
+.product-grid {
+    display: grid;
+    grid-auto-rows: 1fr;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+.card {
+    background: #ffffff;
+    grid-auto-rows: 1fr;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    border: 2px solid #050505;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgb(0, 0, 0);
+}
+
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.4rem;
+    color: #1a1f36;
+}
+
+.price-tag {
+    font-size: 1.2rem;
+    color: #6772e5; /* Stripe Blue */
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+
+.buy-btn {
+    display: inline-block;
+    background-color: #0ae4d9;
+    color: rgb(31, 8, 235);
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.buy-btn:hover {
+    background-color: #5fee0c;
+}
+.product-img {
+    width: 100%;
+    height: 180px; /* Fixed height for all images */
+    object-fit: cover; /* This crops the image to fill the space without stretching it */
+    border-radius: 8px; /* Matches your card corners */
+    margin-bottom: 15px;
+    background-color: #f0f0f0; /* Shows a light grey box while loading */
+}
+
+/* Optional: Add a slight zoom effect when hovering over the card */
+.card:hover .product-img {
+    transform: scale(1.03);
+    transition: transform 0.3s ease;
+}
+.filter-controls {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 15px;
+}
+
+#searchInput {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+#priceFilter {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+}
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (min-width: 400px)  {
+    .product-grid {
+        grid-template-columns: repeat( 1fr);
+    }
+}

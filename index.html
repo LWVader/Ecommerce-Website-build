@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Secret Shop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 style="text-align: center;">Unlock Exclusive Guides</h1>
+    
+<div class="filter-controls">
+    <input type="text" id="searchInput" placeholder="Search guides..." onkeyup="filterProducts()">
+    
+    <select id="priceFilter" onchange="filterProducts()">
+        <option value="all">All Prices</option>
+        <option value="5">$5 Items</option>
+        <option value="10">$10 Items</option>
+        <option value="20">Above $20</option>
+    </select>
+</div>    
+   <div id="product-grid" class="product-grid"></div>
+
+
+
+<div id="product-grid" class="product-grid"></div>
+   
+
+    <script src="script.js"></script>
+       
+</body>
+</html>
