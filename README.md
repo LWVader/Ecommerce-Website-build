@@ -1,1 +1,1 @@
-# Website-build
+My Secret Shop is an interactive web storefront for exclusive digital guides. It features a dynamic product grid with real-time client-side search filtering and price categorization to help users easily find and sort specific items. Built cleanly with semantic HTML5 and vanilla JavaScript.
