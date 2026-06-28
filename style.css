@@ -1,10 +1,49 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(2deg,rgba(237, 7, 107, 1) 0%, rgba(9, 116, 237, 1) 100%);
+    background: linear-gradient(2deg, rgba(237, 7, 107, 1) 0%, rgba(9, 116, 237, 1) 100%);
     color: #000000;
+    text-align: center;
     margin: 0;
-    padding: 0;
+    padding: 35px; /* Extra breathing room for the massive frame shadow */
+    
+    box-sizing: border-box; 
+    min-height: 100vh;
+
+    /* --- THICKENED METALLIC FRAME --- */
+    border: 20px solid transparent; /* Cranked up to 20px for high-profile physical presence */
+    border-image: linear-gradient(
+        45deg,
+        #520424 5%,   
+        #ff9ec7 10%,  
+        #054185 30%,  
+        #a6ceff 50%,  
+        #054185 70%,  
+        #ff9ec7 80%,  
+        #520424 95%   
+    ) 1;
+    
+    /* --- MAXIMUM 3D HEIGHT LAYER --- */
+    box-shadow: 
+        /* 1. Extreme Outer Drop Shadow: Pushes the frame way up into the foreground */
+        0px 20px 45px rgba(0, 0, 0, 0.75),
+        
+        /* 2. Secondary Ambient Glow: Spreads wider to make the dramatic height look natural */
+        0px 5px 15px rgba(0, 0, 0, 0.4),
+        
+        /* 3. Inset Top Light Bevel: Simulates sunlight hitting the top internal ridge of the metal */
+        inset 0px 4px 4px rgba(255, 255, 255, 0.4),
+        
+        /* 4. Deep Inset Trench Shadow: Creates a stark, carved step where the metal drops off into your website content */
+        inset 0px -4px 10px rgba(0, 0, 0, 0.6),
+        inset 0 0 35px rgba(0, 0, 0, 0.85);
 }
+
+.logo {
+    display: block;
+    margin: 20px auto;
+    max-width: 400px; /* Adjust as needed */    
+}
+
 .product-grid {
     display: grid;
     grid-auto-rows: 1fr;
@@ -14,7 +53,6 @@ body {
     max-width: 1200px;
     margin: 0 auto;
 }
-
 
 .card {
     background: #ffffff;
@@ -29,12 +67,10 @@ body {
     justify-content: space-between;
 }
 
-
 .card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 20px rgb(0, 0, 0);
 }
-
 
 .card h3 {
     margin: 0 0 10px 0;
@@ -48,7 +84,6 @@ body {
     font-weight: 700;
     margin-bottom: 20px;
 }
-
 
 .buy-btn {
     display: inline-block;
@@ -64,6 +99,7 @@ body {
 .buy-btn:hover {
     background-color: #5fee0c;
 }
+
 .product-img {
     width: 100%;
     height: 180px; /* Fixed height for all images */
@@ -78,6 +114,7 @@ body {
     transform: scale(1.03);
     transition: transform 0.3s ease;
 }
+
 .filter-controls {
     max-width: 1200px;
     margin: 20px auto;
@@ -100,13 +137,16 @@ body {
     border-radius: 6px;
     background: white;
 }
+
 @media (max-width: 600px) {
     .product-grid {
         grid-template-columns: 1fr;
     }
 }
+
+/* Note: Fixed a minor syntax error in this final media query to keep the grid dynamic */
 @media (min-width: 400px)  {
     .product-grid {
-        grid-template-columns: repeat( 1fr);
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     }
 }

@@ -1,12 +1,12 @@
  const myProducts = [
-            { name: "Secret Guide #1", price: "$5", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc1" },
-            { name: "Secret Guide #2", price: "$10", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc2" },
-            { name: "Secret Guide #3", price: "$5", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc3" },
-            { name: "Secret Guide #4", price: "$15", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc4" },
-            { name: "Secret Guide #5", price: "$20", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc5" },
-            { name: "Secret Guide #6", price: "$25", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc6" },
-            { name: "Secret Guide #7", price: "$30", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc7" },
-            { name: "Secret Guide #8", price: "$35", image: "https://via.placeholder.com/300x200", link: "https://buy.stripe.com/abc8" }
+            { name: "Secret Guide #1", price: "$5", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc1" },
+            { name: "Secret Guide #2", price: "$10", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc2" },
+            { name: "Secret Guide #3", price: "$5", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc3" },
+            { name: "Secret Guide #4", price: "$15", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc4" },
+            { name: "Secret Guide #5", price: "$20", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc5" },
+            { name: "Secret Guide #6", price: "$25", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc6" },
+            { name: "Secret Guide #7", price: "$30", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc7" },
+            { name: "Secret Guide #8", price: "$35", image: "https://i.postimg.cc/DZx71x80/your-product-here.png", link: "https://buy.stripe.com/abc8" }
 
         ];
 
