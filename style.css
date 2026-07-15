@@ -4,13 +4,14 @@ body {
     color: #000000;
     text-align: center;
     margin: 0;
-    padding: 35px; /* Extra breathing room for the massive frame shadow */
-    
+    padding: 35px; 
     box-sizing: border-box; 
     min-height: 100vh;
+    position: relative; 
+    overflow-x: hidden;
 
-    /* --- THICKENED METALLIC FRAME --- */
-    border: 20px solid transparent; /* Cranked up to 20px for high-profile physical presence */
+    /* --- THICK METALLIC FRAME --- */
+    border: 20px solid transparent; 
     border-image: linear-gradient(
         45deg,
         #520424 5%,   
@@ -22,7 +23,7 @@ body {
         #520424 95%   
     ) 1;
     
-    /* --- MAXIMUM 3D HEIGHT LAYER --- */
+    /* --- MAXIMUM 3D BORDER HEIGHT LAYER --- */
     box-shadow: 
         /* 1. Extreme Outer Drop Shadow: Pushes the frame way up into the foreground */
         0px 20px 45px rgba(0, 0, 0, 0.75),
@@ -33,30 +34,33 @@ body {
         /* 3. Inset Top Light Bevel: Simulates sunlight hitting the top internal ridge of the metal */
         inset 0px 4px 4px rgba(255, 255, 255, 0.4),
         
-        /* 4. Deep Inset Trench Shadow: Creates a stark, carved step where the metal drops off into your website content */
+        /* 4. Deep Inset Trench Shadow */
         inset 0px -4px 10px rgba(0, 0, 0, 0.6),
         inset 0 0 35px rgba(0, 0, 0, 0.85);
+    
+    /* Smooth transition when resizing window */
+    transition: padding 0.3s ease, border-width 0.3s ease;
 }
 
 .logo {
     display: block;
     margin: 20px auto;
-    max-width: 400px; /* Adjust as needed */    
+    max-width: 100%; 
+    width: 350px; 
+    height: auto;
 }
 
 .product-grid {
     display: grid;
-    grid-auto-rows: 1fr;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 25px;
-    padding: 20px;
+    padding: 20px 0; /* Left and right padding handled by container/body */
     max-width: 1200px;
     margin: 0 auto;
 }
 
 .card {
     background: #ffffff;
-    grid-auto-rows: 1fr;
     border-radius: 12px;
     padding: 24px;
     text-align: center;
@@ -80,7 +84,7 @@ body {
 
 .price-tag {
     font-size: 1.2rem;
-    color: #6772e5; /* Stripe Blue */
+    color: #6772e5; 
     font-weight: 700;
     margin-bottom: 20px;
 }
@@ -102,14 +106,14 @@ body {
 
 .product-img {
     width: 100%;
-    height: 180px; /* Fixed height for all images */
-    object-fit: cover; /* This crops the image to fill the space without stretching it */
-    border-radius: 8px; /* Matches your card corners */
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 8px; 
     margin-bottom: 15px;
-    background-color: #f0f0f0; /* Shows a light grey box while loading */
+    background-color: #f0f0f0; 
 }
 
-/* Optional: Add a slight zoom effect when hovering over the card */
+/* Adds a slight zoom effect when hovering over the card */
 .card:hover .product-img {
     transform: scale(1.03);
     transition: transform 0.3s ease;
@@ -118,7 +122,7 @@ body {
 .filter-controls {
     max-width: 1200px;
     margin: 20px auto;
-    padding: 0 20px;
+    padding: 0;
     display: flex;
     gap: 15px;
 }
@@ -137,16 +141,149 @@ body {
     border-radius: 6px;
     background: white;
 }
+.star-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Lets users click "through" the animation */
+    z-index: 0; /* Keeps stars behind text/buttons */
+    overflow: hidden;
+}
 
-@media (max-width: 600px) {
-    .product-grid {
-        grid-template-columns: 1fr;
+/* Ensure other container elements sit on top of the stars */
+.logo, .filter-controls, .product-grid {
+    position: relative;
+    z-index: 1; 
+}
+
+/* The shooting star line */
+.star {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* 1. Thicker tail height (was 2px) */
+    height: 4px; 
+    background: linear-gradient(-45deg, #eff304, rgb(244, 4, 4));
+    /* 2. Much stronger and larger glow effect */
+    filter: drop-shadow(0 0 12px rgb(245, 3, 3)) drop-shadow(0 0 25px rgba(7, 7, 7, 0.6));
+    animation: tail 4s ease-in-out infinite, shooting 4s ease-in-out infinite;
+    opacity: 0;
+}
+
+/* glowing "head" at the front of the star */
+.star::before {
+    content: '';
+    position: absolute;
+    /* Keeps the head vertically centered on 4px star line */
+    top: calc(50% - 2px); 
+    right: 0;
+    height: 4px;
+    background: linear-gradient(-45deg, rgba(0, 0, 255, 0), #ffffff, rgba(0, 0, 255, 0));
+    transform: translateX(50%) rotate(45deg);
+    border-radius: 100%;
+    animation: shining 4s ease-in-out infinite;
+}
+
+/* --- Individual Star Positions, Delays, and Angles --- */
+.star:nth-child(1) {
+    top: 10%;
+    left: 30%;
+    animation-delay: 0s;
+    animation-duration: 4s;
+}
+
+.star:nth-child(2) {
+    top: 25%;
+    left: 60%;
+    animation-delay: 1.5s;
+    animation-duration: 3.5s;
+}
+
+.star:nth-child(3) {
+    top: 5%;
+    left: 80%;
+    animation-delay: 3s;
+    animation-duration: 5s;
+}
+
+.star:nth-child(4) {
+    top: 40%;
+    left: 15%;
+    animation-delay: 4.5s;
+    animation-duration: 4s;
+}
+
+/* --- Animations --- */
+
+/* The path the star travels (diagonal downward movement) */
+@keyframes shooting {
+    0% {
+        /* Start further off-screen to account for the larger scale */
+        transform: rotate(-35deg) translateX(-300px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    /* Lets the star travel further across the screen */
+    35% {
+        transform: rotate(-35deg) translateX(600px);
+        opacity: 0;
+    }
+    100% {
+        transform: rotate(-35deg) translateX(600px);
+        opacity: 0;
     }
 }
 
-/* Note: Fixed a minor syntax error in this final media query to keep the grid dynamic */
-@media (min-width: 400px)  {
+/* Grow and shrink the star tail length during flight */
+@keyframes tail {
+    0% { width: 0; }
+    25% { width: 250px; } /* Long, beautiful metallic-like streaks */
+    100% { width: 0; }
+}
+
+/* Pulsing glow on the star head */
+@keyframes shining {
+    0% { width: 0; }
+    50% { width: 50px; }
+    100% { width: 0; }
+}
+
+/* --- MOBILE & TABLET OPTIMIZATIONS --- */
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px; 
+        border-width: 8px; /* Shrinks the metallic border so it doesn't crowd mobile screens */
+    }
+
+    .logo {
+        width: 80%; /* Scale logo size down dynamically on mobile */
+    }
+
+    .filter-controls {
+        flex-direction: column; /* Stacks search input and filter dropdown vertically */
+        gap: 10px;
+    }
+
+    #searchInput, #priceFilter {
+        width: 100%; /* Forces inputs to span full width */
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        border-width: 5px; /* Micro-border for small phones */
+    }
+    
     .product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        /* On tiny screens, forces a single column layout */
+        grid-template-columns: 1fr; 
+        gap: 15px;
     }
 }
